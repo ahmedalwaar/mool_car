@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>معرض سيارات عبده - Car Agency</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="crud">
+        <div class="head">
+            <h2>Abdo Car Agency</h2>
+            <p>نظام إدارة معرض السيارات</p>
+        </div>
+
+        <div class="inputs">
+            <input type="text" id="title" placeholder="نوع السيارة">
+            <input type="text" id="model" placeholder="الموديل">
+            <div class="price-row">
+                <input onkeyup="getTotal()" type="number" id="price" placeholder="السعر">
+                <input onkeyup="getTotal()" type="number" id="discount" placeholder="الخصم">
+                <small id="total">0</small>
+            </div>
+            <input type="text" id="category" placeholder="التصنيف (كوري، ياباني...)">
+            <input type="number" id="count" placeholder="الكمية المتوفرة">
+            <button id="submit">Create New Car</button>
+        </div>
+
+        <div class="agency-controls" style="display: flex; gap: 10px; margin: 15px 0;">
+            <button onclick="showInvoiceModal()" class="print-btn" style="background: #002f6c; flex: 2; height: 50px; color: white; border-radius: 4px; cursor: pointer;">🧾 مراجعة وطباعة الفاتورة 🖨️</button>
+            <button onclick="showDailySales()" style="background: #2e7d32; flex: 1; color: white; border-radius: 4px; cursor: pointer;">💰 مبيعات اليوم</button>
+            <button onclick="resetDailySales()" style="background: #d32f2f; flex: 1; color: white; border-radius: 4px; cursor: pointer;">🔄 تصفير اليومية</button>
+        </div>
+
+        <div class="search-block" style="display: flex; gap: 10px; margin-bottom: 15px;">
+            <input onkeyup="searchData(this.value, 'title')" type="text" placeholder="ابحث بنوع السيارة">
+            <input onkeyup="searchData(this.value, 'category')" type="text" placeholder="ابحث بالتصنيف">
+        </div>
+
+        <div class="outputs">
+            <div id="deleteAllBox"></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>CAR TYPE</th>
+                        <th>MODEL</th>
+                        <th>PRICE</th>
+                        <th>DISCOUNT</th>
+                        <th>TOTAL</th>
+                        <th>CATEGORY</th>
+                        <th>STOCK</th>
+                        <th>UPDATE</th>
+                        <th>DELETE</th>
+                        <th>بيع (-)</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="invoiceModal" style="display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9);">
+        <div style="background: white; color: black; margin: 5% auto; padding: 20px; width: 80%; border-radius: 10px; direction: rtl;">
+            <h2 style="text-align: center;">مراجعة الفاتورة</h2>
+            <table border="1" style="width: 100%; border-collapse: collapse; text-align: center; margin-top: 10px;">
+                <thead>
+                    <tr><th>النوع</th><th>الموديل</th><th>السعر</th><th>إجراء</th></tr>
+                </thead>
+                <tbody id="invoiceTbody"></tbody>
+            </table>
+            <h3 style="margin-top: 20px;">الإجمالي: <span id="modalTotal">0</span> ج</h3>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button onclick="finalPrint()" style="background: #002f6c; color: white; flex: 1; height: 40px; cursor: pointer;">طباعة نهائية</button>
+                <button onclick="closeInvoiceModal()" style="background: #555; color: white; flex: 1; height: 40px; cursor: pointer;">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

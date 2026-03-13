@@ -1,0 +1,55 @@
+
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+body { background-color: #121212; color: white; direction: rtl; padding: 20px; }
+.crud { width: 95%; margin: auto; }
+.head { text-align: center; margin-bottom: 20px; }
+input { width: 100%; height: 40px; background: #1e1e1e; border: none; margin: 5px 0; padding: 10px; color: white; border-radius: 4px; font-weight: bold; }
+input:focus { background: #000; border: 1px solid #4768ff; }
+.price-row { display: flex; gap: 10px; align-items: center; }
+#total { background: #a00d02; padding: 10px; border-radius: 4px; flex: 0.5; text-align: center; font-weight: bold; }
+#submit { background: #4768ff; height: 45px; width: 100%; margin-top: 10px; cursor: pointer; border: none; color: white; border-radius: 4px; font-weight: bold; }
+
+table { width: 100%; text-align: center; border-collapse: collapse; margin-top: 20px; }
+th { background: #1e1e1e; padding: 10px; border-bottom: 2px solid #333; }
+td { padding: 10px; border-bottom: 1px solid #333; background: #121212; }
+
+#update { background: #4768ff; border: none; color: white; padding: 5px 10px; cursor: pointer; border-radius: 4px; }
+#delete { background: #d32f2f; border: none; color: white; padding: 5px 10px; cursor: pointer; border-radius: 4px; }
+#sellBtn { background: #ff8c00; border: none; color: black; padding: 5px 10px; cursor: pointer; border-radius: 4px; font-weight: bold; }
+
+/* تنسيق شاشة مراجعة الفاتورة لتكون واضحة جداً */
+#invoiceModal div {
+    background-color: #ffffff !important; /* خلفية بيضاء صريحة */
+    color: #f9f9f9 !important;             /* كلام أسود صريح */
+}
+
+#invoiceModal h2, #invoiceModal h3, #invoiceModal span {
+    color: #000000 !important;             /* تأكيد اللون الأسود للعناوين */
+}
+
+/* تنسيق الجدول داخل المراجعة */
+#invoiceModal table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #f9f9f9;             /* لون خلفية خفيف للجدول */
+}
+
+#invoiceModal th, #invoiceModal td {
+    border: 1px solid #000000 !important;  /* حدود سوداء واضحة */
+    padding: 10px;
+    color: #000000 !important;             /* كلام أسود داخل الجدول */
+    background-color: #ffffff !important;
+}
+
+#invoiceModal th {
+    background-color: #eeeeee !important;  /* تمييز رأس الجدول */
+}
+
+/* زرار الإغلاق */
+.close-modal {
+    color: #d32f2f !important;
+    font-size: 30px;
+    font-weight: bold;
+}
